@@ -1,0 +1,36 @@
+RENDER ENVIRONMENT VARIABLES  (Render > your service > Environment > Add Environment Variable)
+=========================================================================================
+
+REQUIRED
+--------
+DASHBOARD_PASSWORD      = <apna strong password>      (dashboard login; bina iske app 503 deta hai)
+DASHBOARD_USER          = admin                       (optional, default admin)
+COINSWITCH_API_KEY      = <aapki API key>             (sirf market data padhne ke liye)
+COINSWITCH_SECRET_KEY   = <aapki secret key (hex)>
+WEB_CONCURRENCY         = 1                           (zaroori: ek hi worker, warna paper account alag-alag ho jayega)
+PYTHON_VERSION          = 3.12.3                      (tested version)
+
+PAPER ACCOUNT / SIMULATION  (sab optional, defaults neeche hain)
+----------------------------------------------------------------
+PAPER_START_BALANCE     = 100       virtual starting USDT
+PAPER_FEE_PCT           = 0.06      taker fee har side par (%), real fee check karke badlein
+PAPER_SLIPPAGE_PCT      = 0.01      har fill par nuksaan wali slippage (%)
+PAPER_MAINT_MARGIN_PCT  = 0.5       liquidation buffer (%)
+PAPER_STATE_FILE        = /tmp/paper_state.json
+                          (Render Disk lagayein to /data/paper_state.json karein, warna redeploy par reset)
+
+TRADING LIMITS / RISK GUARDS  (sab optional)
+---------------------------------------------
+MIN_MARGIN_USDT         = 1         per-trade minimum margin
+MAX_MARGIN_USDT         = 50        per-trade maximum margin
+MIN_LEVERAGE            = 1
+MAX_LEVERAGE            = 100
+DEFAULT_LEVERAGE        = 10
+DEFAULT_MARGIN_USDT     = 1         (khali chhodne par MIN_MARGIN_USDT)
+MAX_DAILY_LOSS_USDT     = 5         itna net loss hote hi auto band
+MAX_TRADES_PER_DAY      = 20
+MAX_CONSEC_LOSSES       = 3         lagatar itne loss par auto band
+AUTO_COOLDOWN_SEC       = 15        do auto trades ke beech minimum gap
+USDT_INR_RATE           = (khali)   INR rate fallback, jaise 90
+
+NOTE: LIVE_TRADING / AUTO_TRADING_ALLOWED is paper file mein use nahi hote. Inhe set karne ki zaroorat nahi.
