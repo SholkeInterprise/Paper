@@ -1,0 +1,44 @@
+# Render Blueprint for the PAPER trading bot (bot_paper.py)
+services:
+  - type: web
+    name: paper-bot
+    runtime: python
+    plan: free                      # free plan: paper state resets on redeploy/restart (see README)
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn bot_paper:app --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: WEB_CONCURRENCY          # MUST stay 1 (one worker = one paper account)
+        value: "1"
+      - key: DASHBOARD_USER
+        value: admin
+      - key: DASHBOARD_PASSWORD       # enter in Render dashboard, not in git
+        sync: false
+      - key: COINSWITCH_API_KEY       # used only to READ market data
+        sync: false
+      - key: COINSWITCH_SECRET_KEY
+        sync: false
+      - key: PAPER_START_BALANCE
+        value: "100"
+      - key: PAPER_FEE_PCT
+        value: "0.06"
+      - key: PAPER_SLIPPAGE_PCT
+        value: "0.01"
+      - key: PAPER_MAINT_MARGIN_PCT
+        value: "0.5"
+      - key: MAX_MARGIN_USDT
+        value: "50"
+      - key: MAX_LEVERAGE
+        value: "100"
+      - key: DEFAULT_LEVERAGE
+        value: "10"
+      - key: MAX_DAILY_LOSS_USDT
+        value: "5"
+      - key: MAX_TRADES_PER_DAY
+        value: "20"
+      - key: MAX_CONSEC_LOSSES
+        value: "3"
+      - key: AUTO_COOLDOWN_SEC
+        value: "15"
