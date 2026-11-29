@@ -67,7 +67,7 @@ STATE = {
         "trail": 0.2,          # 0.2% Trailing Stop
         "close_pct": 0.05,     # Long: high - 0.05%, Short: low + 0.05%
         "min_range_pct": 0.40, # 1m candle min range 0.40%
-        "auto_coin": "SOL",
+        "auto_coin": "BTC",
         "one_trade_per_candle": True,
     },
     "history": [],
