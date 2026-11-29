@@ -982,7 +982,7 @@ input,select{padding:7px;margin:4px;font-size:14px;width:95px;border:1px solid #
 <div class="box">
   <b>⚙️ STRATEGY & RISK SETTINGS (Futures V2)</b><br>
   Coin: <select id="auto_coin" onchange="saveSet()">
-    <option>BTC</option><option>ETH</option><option selected>SOL</option><option>DOGE</option><option>XRP</option><option>ADA</option><option>BNB</option>
+    <option Selected>BTC</option><option>ETH</option><option>SOL</option><option>DOGE</option><option>XRP</option><option>ADA</option><option>BNB</option>
   </select> &nbsp;
   Leverage (__MIN_LEV__–__MAX_LEV__x): <input id="lev" type="number" value="__DEF_LEV__" min="__MIN_LEV__" max="__MAX_LEV__" onchange="saveSet()"> &nbsp;
   Margin USDT (__MIN_MARGIN__–__MAX_MARGIN__): <input id="amt" type="number" value="__DEF_MARGIN__" min="__MIN_MARGIN__" max="__MAX_MARGIN__" step="0.1" onchange="saveSet()"><br>
