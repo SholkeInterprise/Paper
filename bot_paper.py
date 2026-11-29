@@ -856,7 +856,7 @@ def background_bot():
             s = STATE["settings"]
             with LOCK:
                 coins = set(PAPER["positions"].keys())
-            auto_coin = s.get("auto_coin", "SOL")
+            auto_coin = s.get("auto_coin", "BTC")
             if s["auto"]:
                 coins.add(auto_coin)
             if not coins:
