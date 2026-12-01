@@ -1,38 +1,19 @@
-RENDER ENVIRONMENT VARIABLES
-============================
-IMPORTANT: Render mein sirf VALUE daalein. Bracket ya description wali line value mein copy NA karein,
-warna app crash hoti hai (jaise WEB_CONCURRENCY ke saath hua).
 
-Sabse aasaan tareeka: render.env file kholein, 3 CHANGE_ME values badlein, aur Render >
-Environment > "Add from .env" mein poori file paste kar dein.
-
-KEY (value ek hi shabd/number hona chahiye) -- kaam
-----------------------------------------------------
-DASHBOARD_USER            dashboard login username          (value: admin)
-DASHBOARD_PASSWORD        dashboard login password          (apna strong password)
-COINSWITCH_API_KEY        market data padhne ki API key
-COINSWITCH_SECRET_KEY     API secret (hex)
-WEB_CONCURRENCY           ek hi worker chahiye             (value: 1)
-PYTHON_VERSION            tested Python version            (value: 3.12.3)
-
-Optional (defaults)
--------------------
-PAPER_START_BALANCE       virtual starting USDT                       100
-PAPER_FEE_PCT             taker fee har side par, %                   0.06
-PAPER_SLIPPAGE_PCT        har fill par slippage, %                    0.01
-PAPER_MAINT_MARGIN_PCT    liquidation buffer, %                       0.5
-PAPER_STATE_FILE          state file path (Disk ho to /data/paper_state.json)   /tmp/paper_state.json
-MIN_MARGIN_USDT           per-trade minimum margin                    1
-MAX_MARGIN_USDT           per-trade maximum margin                    50
-MIN_LEVERAGE              minimum leverage                            1
-MAX_LEVERAGE              maximum leverage                            100
-DEFAULT_LEVERAGE          default leverage                            10
-MAX_DAILY_LOSS_USDT       itna net loss hote hi auto band             5
-MAX_TRADES_PER_DAY        din ke max auto trades                      20
-MAX_CONSEC_LOSSES         lagatar itne loss par auto band             3
-AUTO_COOLDOWN_SEC         do auto trades ke beech gap (sec)           15
-USDT_INR_RATE             INR rate fallback (khali chhod sakte hain)
-TZ_OFFSET_MIN             logs/trade time ka offset minutes mein (IST = 330)   330
-TZ_LABEL                  logs mein time ke saath dikhne wala naam                IST
-
-LIVE_TRADING / AUTO_TRADING_ALLOWED paper file mein use nahi hote.
+WEB_CONCURRENCY=1                   
+PYTHON_VERSION=3.12.3
+PAPER_START_BALANCE=100
+PAPER_FEE_PCT=0.06
+PAPER_SLIPPAGE_PCT=0.01
+PAPER_MAINT_MARGIN_PCT=0.5
+MIN_MARGIN_USDT=10
+MAX_MARGIN_USDT=50
+MIN_LEVERAGE=1
+MAX_LEVERAGE=100
+DEFAULT_LEVERAGE=10
+MAX_DAILY_LOSS_USDT=5
+MAX_TRADES_PER_DAY=100
+MAX_CONSEC_LOSSES=10
+AUTO_COOLDOWN_SEC=5
+USDT_INR_RATE=INR
+TZ_OFFSET_MIN=330
+TZ_LABEL=IST
